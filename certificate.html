@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<title>證書</title>
+
+<style>
+body{
+background:linear-gradient(to bottom,#e3f2fd,#bbdefb);
+text-align:center;
+font-family:Arial;
+}
+
+.box{
+width:600px;
+margin:50px auto;
+background:white;
+padding:40px;
+border:10px solid #64b5f6;
+}
+
+input,button{
+padding:10px;
+margin:5px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+<h1>SDGs 性別平權小達人</h1>
+
+<h2 id="name">---</h2>
+
+<input id="in" placeholder="輸入姓名">
+
+<br>
+
+<button onclick="set()">確認姓名</button>
+<button onclick="window.print()">下載/列印</button>
+
+<br>
+
+<a href="index.html"><button>回首頁</button></a>
+</div>
+
+<script>
+
+function set(){
+let v=document.getElementById("in").value;
+if(!v){alert("輸入姓名");return;}
+document.getElementById("name").innerText=v;
+}
+
+</script>
+
+</body>
+</html>

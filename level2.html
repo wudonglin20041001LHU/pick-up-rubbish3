@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<title>SDGs性別平權-情境題</title>
+
+<style>
+body{margin:0;font-family:Arial;}
+
+.top-bar{
+display:flex;
+justify-content:space-between;
+padding:15px;
+background:#d81b60;
+color:white;
+}
+
+.map{
+position:relative;
+height:80vh;
+background:linear-gradient(to bottom,#90caf9,#66bb6a,#2e7d32);
+overflow:hidden;
+}
+
+.wheel{
+position:absolute;
+right:60px;
+bottom:160px;
+width:90px;height:90px;
+border:4px solid #333;
+border-radius:50%;
+animation:spin 8s linear infinite;
+}
+
+@keyframes spin{
+to{transform:rotate(360deg);}
+}
+
+.roller{
+position:absolute;
+left:60px;
+bottom:180px;
+width:120px;
+height:60px;
+border-bottom:4px solid #333;
+border-radius:50%;
+}
+
+.flower{
+position:absolute;
+font-size:30px;
+cursor:pointer;
+}
+
+.drop{
+position:fixed;
+bottom:20px;
+width:45%;
+height:110px;
+border:2px dashed #333;
+background:white;
+}
+
+#eq{left:2%;}
+#ne{right:2%;}
+
+.quiz{
+position:fixed;
+top:30%;
+left:50%;
+transform:translateX(-50%);
+background:white;
+padding:20px;
+display:none;
+}
+
+.result{
+display:none;
+position:fixed;
+top:40%;
+left:50%;
+transform:translate(-50%,-50%);
+background:white;
+padding:30px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="top-bar">
+<div>SDGs性別平權-情境題</div>
+<div>答對：<span id="score">0</span>/6</div>
+</div>
+
+<div class="map" id="map">
+<div class="wheel"></div>
+<div class="roller"></div>
+</div>
+
+<div id="eq" class="drop">性別平等</div>
+<div id="ne" class="drop">性別不平等</div>
+
+<div class="quiz" id="quiz"></div>
+<div class="result" id="result"></div>
+
+<script>
+
+const q=[
+["男女同工同酬","女生只能做家務"],
+["每個人都可受教育","女生不適合領導"],
+["男生可以照顧小孩","女生不能運動"]
+];
+
+let c=0,s=0;
+
+const map=document.getElementById("map");
+
+/* 花 */
+for(let i=0;i<3;i++){
+let f=document.createElement("div");
+f.className="flower";
+f.innerHTML="🌸";
+f.style.left=Math.random()*80+"%";
+f.style.top=(55+Math.random()*30)+"%";
+f.onclick=start;
+map.appendChild(f);
+}
+
+function start(){
+if(c>=3)return;
+
+let box=document.getElementById("quiz");
+box.style.display="block";
+box.innerHTML="";
+
+q[c].forEach(t=>{
+let d=document.createElement("div");
+d.innerText=t;
+d.draggable=true;
+d.ondragstart=e=>e.dataTransfer.setData("t",t);
+box.appendChild(d);
+});
+}
+
+document.querySelectorAll(".drop").forEach(z=>{
+z.ondragover=e=>e.preventDefault();
+
+z.ondrop=e=>{
+if(e.target.id==="eq") s++;
+
+c++;
+document.getElementById("score").innerText=s;
+document.getElementById("quiz").style.display="none";
+
+if(c===3) end();
+};
+});
+
+function end(){
+let r=document.getElementById("result");
+r.style.display="block";
+
+if(s<=2){
+r.innerHTML=`再加油<br><button onclick="location.reload()">重玩</button>`;
+}else if(s<3){
+r.innerHTML=`進步中<br><button onclick="location.reload()">重玩</button>`;
+}else{
+r.innerHTML=`<a href="certificate.html"><button>前往證書</button></a>`;
+}
+}
+
+</script>
+
+</body>
+</html>

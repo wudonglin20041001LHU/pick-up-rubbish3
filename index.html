@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<title>SDGs性別平權</title>
+
+<style>
+body{margin:0;font-family:Arial;}
+
+.top-bar{
+display:flex;
+justify-content:space-between;
+padding:15px;
+background:#4CAF50;
+color:white;
+font-size:20px;
+}
+
+.map{
+position:relative;
+height:80vh;
+background:linear-gradient(to bottom,#64b5f6,#90caf9,#4caf50);
+overflow:hidden;
+}
+
+.sun{
+position:absolute;
+top:30px;
+right:50px;
+width:70px;height:70px;
+background:radial-gradient(circle,#fff176,#fbc02d);
+border-radius:50%;
+}
+
+.cloud{
+position:absolute;
+background:white;
+border-radius:50px;
+}
+
+.cloud1{top:60px;left:60px;width:100px;height:40px;}
+.cloud2{top:120px;left:200px;width:120px;height:50px;}
+
+.house{
+width:60px;height:60px;
+background:#8d6e63;
+position:absolute;
+cursor:pointer;
+}
+
+.house::before{
+content:"";
+position:absolute;
+top:-20px;
+border-left:30px solid transparent;
+border-right:30px solid transparent;
+border-bottom:20px solid #5d4037;
+}
+
+.modal{
+display:none;
+position:fixed;
+top:50%;left:50%;
+transform:translate(-50%,-50%);
+background:white;
+padding:20px;
+}
+
+.result{
+display:none;
+text-align:center;
+padding:40px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="top-bar">
+<div>SDGs性別平權</div>
+<div>答對：<span id="score">0</span>/10</div>
+</div>
+
+<div class="map" id="map">
+<div class="sun"></div>
+<div class="cloud cloud1"></div>
+<div class="cloud cloud2"></div>
+</div>
+
+<div class="modal" id="quiz">
+<div id="question"></div>
+<div id="options"></div>
+</div>
+
+<div class="result" id="result"></div>
+
+<script>
+
+const questions=[
+["男女應該平等受教育嗎？","女性不能當主管嗎？"],
+["家務只能女生做嗎？","男生不能哭嗎？"],
+["性別薪資應該不同嗎？","每個人都應平等嗎？"],
+["女生不能做科學嗎？","男生可以照顧小孩嗎？"],
+["性別刻板印象應打破嗎？","女性不能運動嗎？"],
+["性別平權重要嗎？","男生一定比較強嗎？"],
+["女性可以當工程師嗎？","女生不能領導嗎？"],
+["男女同工同酬嗎？","男生不能做護理嗎？"],
+["性別不影響能力嗎？","女生比較不理性嗎？"],
+["每個人都應被尊重嗎？","女生只能做家事嗎？"]
+];
+
+let score=0;
+let current=0;
+
+const map=document.getElementById("map");
+
+/* 房子 */
+for(let i=0;i<10;i++){
+let h=document.createElement("div");
+h.className="house";
+h.style.top=Math.random()*70+"%";
+h.style.left=Math.random()*90+"%";
+h.onclick=()=>show(i,h);
+map.appendChild(h);
+}
+
+function show(i,h){
+if(h.clicked)return;
+h.clicked=true;
+
+let q=questions[i];
+
+document.getElementById("quiz").style.display="block";
+document.getElementById("question").innerText=q[0];
+
+let opt=document.getElementById("options");
+opt.innerHTML="";
+
+q.forEach((t,idx)=>{
+let b=document.createElement("button");
+b.innerText=t;
+
+b.onclick=()=>{
+if(idx===0) score++;
+
+document.getElementById("score").innerText=score;
+document.getElementById("quiz").style.display="none";
+
+current++;
+end();
+};
+
+opt.appendChild(b);
+});
+}
+
+function end(){
+if(current===10){
+document.getElementById("map").style.display="none";
+
+let r=document.getElementById("result");
+r.style.display="block";
+
+if(score>=8){
+r.innerHTML=`
+<h2>通關成功</h2>
+<a href="level2.html"><button>前往第二關</button></a>
+`;
+}else{
+r.innerHTML=`
+<h2>再試一次</h2>
+<button onclick="location.reload()">重新挑戰</button>
+`;
+}
+}
+}
+
+</script>
+
+</body>
+</html>
